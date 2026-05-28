@@ -1,0 +1,57 @@
+# ---- Source data (third-party, do not redistribute) ----
+# Community-maintained TJ surgery list by Joe Roegele (@MLBPlayerAnalys)
+# See README for where to obtain.
+tjNamesList.csv
+
+# ---- Derived data & caches (regenerable from code) ----
+# Bulk Statcast season parquets (~2 GB) and all derived datasets
+spike/cache/
+
+# Plot output PNGs
+spike/plots/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_meta
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Streamlit ----
+# In case secrets ever get added
+.streamlit/secrets.toml
+
+# ---- Secrets / env files ----
+.env
+.env.*
+*.pem
+*.key
+
+# ---- macOS / Windows ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Editors ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- Logs ----
+*.log
