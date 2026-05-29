@@ -89,7 +89,20 @@ def load_training_retear() -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False)
 def load_tj_history() -> pd.DataFrame:
-    """All-time TJ surgery records, keyed by mlbamid."""
+    """All-time TJ surgery records, keyed by mlbamid.
+
+    Reads from the pre-built tj_history.parquet (committed to the repo so
+    the deployed app does not need the upstream CSV). Falls back to building
+    fresh from the CSV if the parquet is missing.
+    """
+    parquet_path = CACHE / "tj_history.parquet"
+    if parquet_path.exists():
+        full = pd.read_parquet(parquet_path)
+        full["mlbamid"] = full["mlbamid"].astype("Int64")
+        full["surgery_date"] = pd.to_datetime(full["surgery_date"])
+        full["player"] = full["player"].apply(fix_name)
+        return full.dropna(subset=["mlbamid"])
+    # Local-dev fallback: build from CSV
     from load_tj import load_tj
     full = load_tj()
     full = full[(full["position"] == "P") & (full["mlbamid_int"].notna())].copy()

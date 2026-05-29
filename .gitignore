@@ -4,8 +4,16 @@
 tjNamesList.csv
 
 # ---- Derived data & caches (regenerable from code) ----
-# Bulk Statcast season parquets (~2 GB) and all derived datasets
-spike/cache/
+# Bulk Statcast season parquets (~2 GB) and most derived datasets
+spike/cache/*
+spike/cache/**/
+
+# But ship the small derived parquets the Streamlit app needs at deploy time.
+# These are derivatives, not the upstream sources, and total < 500 KB.
+!spike/cache/active_pitcher_scores.parquet
+!spike/cache/snapshots_full.parquet
+!spike/cache/retear_dataset.parquet
+!spike/cache/tj_history.parquet
 
 # Plot output PNGs
 spike/plots/
