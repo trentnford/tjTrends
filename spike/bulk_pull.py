@@ -141,8 +141,11 @@ def load_pitcher_seasons(mlbamid: int, years: Iterable[int]) -> pd.DataFrame:
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "pull":
-        years = [int(y) for y in sys.argv[2:]] if len(sys.argv) > 2 else range(2017, 2025)
-        ensure_seasons(years)
+        args = sys.argv[2:]
+        force = "--force" in args
+        years = [int(y) for y in args if y != "--force"]
+        years = years if years else range(2017, 2025)
+        ensure_seasons(years, force=force)
     else:
         avail = available_seasons()
         print(f"cached seasons: {avail}")
@@ -154,3 +157,4 @@ if __name__ == "__main__":
         print("Usage:")
         print("  python3 bulk_pull.py pull                  # all seasons 2017-2024")
         print("  python3 bulk_pull.py pull 2023 2024        # specific seasons")
+        print("  python3 bulk_pull.py pull 2026 --force     # re-pull even if cached")
